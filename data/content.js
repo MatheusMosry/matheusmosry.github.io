@@ -197,7 +197,7 @@ window.PORTFOLIO = {
 
   // Contatos. Os três primeiros aparecem na apresentação. "display" é o texto mostrado no lugar da URL.
   contacts: [
-    { label: "E-mail",   url: "mailto:abreu2347@gmail.com", display: "abreu2347@gmail.com" },
+    { label: "E-mail",   url: "mailto:matheusmosry@gmail.com", display: "matheusmosry@gmail.com" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/matheusmosry", display: "linkedin.com/in/matheusmosry" }
   ],
 
