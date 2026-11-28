@@ -23,6 +23,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="nav" aria-label="Principal">
         <a href="#trabalhos">Trabalhos</a>
+        <a href="#projetos" data-nav="personalProjects">Projetos</a>
         <a href="#experiencia">Experiência</a>
         <a href="#competencias">Competências</a>
         <a href="#contato">Contato</a>
@@ -77,6 +78,15 @@
     <section id="trabalhos" class="container block">
       <h2 class="block-label">Trabalhos selecionados</h2>
       <div class="block-body" data-list="projects"></div>
+    </section>
+
+    <!-- PROJETOS INDEPENDENTES (aparece só quando houver ao menos um visível) -->
+    <section id="projetos" class="container block" data-section="personalProjects">
+      <h2 class="block-label">Projetos</h2>
+      <div class="block-body">
+        <p class="section-intro">Projetos independentes, com código e dados públicos.</p>
+        <div data-list="personalProjects"></div>
+      </div>
     </section>
 
     <!-- EXPERIÊNCIA -->

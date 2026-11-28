@@ -83,6 +83,9 @@ Para esconder sem apagar: `visible: false`.
 - **skills** — grupos de competências (listados em texto; `note` opcional, ex.: "avançado").
 - **stats** — os 3 indicadores abaixo da apresentação. Use apenas números que você consegue sustentar numa entrevista.
 - **services** — as áreas de atuação.
+- **personalProjects** — projetos independentes e públicos (seção **Projetos**). A seção só aparece no site
+  quando houver ao menos um projeto com `visible: true`. Três projetos já estão planejados e ocultos;
+  os roteiros ficam em [docs/projetos/](docs/projetos/README.md).
 - **forecastDemo** — os valores e a legenda da figura de previsão (ilustrativa; use dados fictícios, nunca a receita real de uma empresa).
 
 ### Mudar a cor do site

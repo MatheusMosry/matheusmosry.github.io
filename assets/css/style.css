@@ -151,7 +151,8 @@ dl, dd { margin: 0; }
 .area p { color: var(--text-2); font-size: .95rem; margin-bottom: 10px; }
 .area li { font-size: .9rem; color: var(--muted); padding: 4px 0; border-top: 1px solid var(--rule); }
 
-/* Trabalhos */
+/* Trabalhos e projetos */
+.section-intro { color: var(--muted); font-size: .92rem; margin: 0 0 4px; }
 .work { display: grid; grid-template-columns: 1fr 200px; gap: 12px 40px; padding: 26px 0 28px; border-bottom: 1px solid var(--rule); }
 .work:first-child { padding-top: 10px; }
 .work-meta { grid-column: 1 / -1; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; gap: 14px; }

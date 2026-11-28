@@ -80,13 +80,13 @@
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.year || '').localeCompare(String(a.year || ''));
     });
 
-  render('projects', projects.map(function (p) {
+  function workCard(p) {
     var links = (p.links || []).map(function (l) {
       return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
     }).join('');
     var m = p.metric;
     return '<article class="work">' +
-      '<div class="work-meta"><span>' + esc(p.category) + '</span><span>' + esc(p.year || '') + '</span></div>' +
+      '<div class="work-meta">' + [p.category, p.status, p.year].filter(Boolean).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<div class="work-body"><h3>' + esc(p.title) + '</h3>' +
         '<p class="work-summary">' + rich(p.summary) + '</p>' +
         list(p.results, 'work-results') +
@@ -97,7 +97,19 @@
         : p.confidential ? '<div class="work-metric is-note"><span>Indicadores omitidos por confidencialidade.</span></div>'
         : '<div></div>') +
       '</article>';
-  }).join(''));
+  }
+  render('projects', projects.map(workCard).join(''));
+
+  // ---------- Projetos independentes (seção e menu somem se não houver nenhum visível) ----------
+  var own = (D.personalProjects || []).filter(function (p) { return p.visible !== false; })
+    .sort(function (a, b) { return String(b.year || '').localeCompare(String(a.year || '')); });
+  if (own.length) {
+    render('personalProjects', own.map(function (p) {
+      return workCard(Object.assign({ category: 'Projeto independente' }, p));
+    }).join(''));
+  } else {
+    $all('[data-section="personalProjects"], [data-nav="personalProjects"]').forEach(function (el) { el.style.display = 'none'; });
+  }
 
   // ---------- Experiência e formação ----------
   render('experience', (D.experience || []).map(function (x) {

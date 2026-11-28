@@ -16,6 +16,7 @@ skills, certificações e contatos, edite SOMENTE esse arquivo. `index.html`, `c
 - `assets/js/main.js` — renderização; `assets/js/forecast-demo.js` — figura de previsão do topo
 - `scripts/validate.mjs` — validação do conteúdo; `scripts/serve.mjs` — servidor local
 - `.claude/agents/` e `.claude/skills/` — agentes e comandos de atualização rápida
+- `docs/projetos/` — roteiros dos projetos independentes (não são publicados no site)
 
 ## Convenções de conteúdo
 - Idioma: português do Brasil, registro formal e sóbrio. Evite clichês ("apaixonado por dados",
@@ -31,6 +32,11 @@ skills, certificações e contatos, edite SOMENTE esse arquivo. `index.html`, `c
   (receita, volumes, desvios de prévia); use apenas ganhos relativos ou de tempo que o usuário autorizou.
 - `certifications` é exibido como "Cursos e certificados": cursos do Coursera são certificados de curso, não certificações oficiais.
 - `featured: true` = aparece primeiro no site e entra no currículo. Mantenha 3–4 em destaque.
+- **Dois tipos de trabalho — não misture:**
+  - `projects` (seção "Trabalhos"): trabalho profissional na TIM. Sem código, sem números sigilosos.
+  - `personalProjects` (seção "Projetos"): projetos independentes, públicos, com repositório no GitHub.
+    Só fica `visible: true` quando tiver link, resultados medidos e `metric`. A seção some do site enquanto
+    nenhum estiver visível. Roteiros e o padrão mínimo de publicação estão em `docs/projetos/`.
 - Experiência e projetos: mais recentes primeiro.
 - Sempre atualize `meta.updatedAt` (AAAA-MM-DD) ao mudar conteúdo.
 

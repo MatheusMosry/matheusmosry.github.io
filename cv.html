@@ -72,9 +72,16 @@
     }).join('');
 
     var key = (D.projects||[]).filter(function(p){return p.visible!==false && p.featured;});
-    if (key.length) html += '<h2>Projetos em destaque</h2>' + key.map(function(p){
+    if (key.length) html += '<h2>Trabalhos em destaque</h2>' + key.map(function(p){
       return '<div class="item"><div class="item-head"><strong>'+esc(p.title)+'</strong><span class="period">'+esc(p.year||'')+'</span></div>'+
         '<p>'+rich(p.summary)+'</p>'+hl(p.results)+'</div>';
+    }).join('');
+
+    var own = (D.personalProjects||[]).filter(function(p){return p.visible!==false;});
+    if (own.length) html += '<h2>Projetos independentes</h2>' + own.map(function(p){
+      var link = (p.links||[])[0];
+      return '<div class="item"><div class="item-head"><strong>'+esc(p.title)+'</strong><span class="period">'+esc(p.year||'')+'</span></div>'+
+        '<p>'+rich(p.summary)+(link?' <a href="'+esc(link.url)+'">'+esc(link.url.replace(/^https?:\/\/(www\.)?/,''))+'</a>':'')+'</p>'+hl(p.results)+'</div>';
     }).join('');
 
     html += '<h2>Competências</h2><div class="skills">' + (D.skills||[]).map(function(g){

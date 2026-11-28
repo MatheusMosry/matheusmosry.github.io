@@ -116,17 +116,42 @@ window.PORTFOLIO = {
       stack: ["SQL", "Python", "Power Query"],
       metric: { value: "23 h", label: "liberadas por mês com a automação" },
       links: []
+    }
+  ],
+
+  // Projetos independentes (públicos, com código no GitHub). Aparecem na seção "Projetos".
+  // A seção e o item do menu só aparecem quando houver ao menos um projeto com visible: true.
+  // Para publicar um projeto: preencha results (números medidos), metric e links, e mude visible para true.
+  // Roteiros detalhados em docs/projetos/.
+  personalProjects: [
+    {
+      title: "Prévia de receita mensal com backtesting",
+      status: "",                 // ex.: "Em andamento" — deixe "" quando concluído
+      year: "",
+      visible: false,
+      summary: "Estimativa diária do fechamento de receita do mês a partir dos dias já realizados, comparando run-rate, curva de acumulação, séries temporais e gradient boosting em backtesting com janela expansiva.",
+      results: [],                // ex.: "WAPE de **x%** a partir do dia 10" — só números medidos
+      stack: ["Python", "pandas", "statsmodels", "LightGBM", "pytest"],
+      links: []                   // ex.: { label: "Código (GitHub)", url: "https://github.com/usuario/previa-receita" }
     },
     {
-      // Oculto até os repositórios estarem publicados no GitHub. Para exibir: visible: true e adicione links.
-      title: "Pipelines de dados e modelos de previsão",
-      category: "Engenharia de dados",
-      year: "Projeto pessoal",
-      featured: false,
+      title: "Pipeline de dados de e-commerce com Airflow e dbt",
+      status: "",
+      year: "",
       visible: false,
-      summary: "Projetos próprios de engenharia de dados e machine learning: pipelines orquestrados com Airflow, transformações com dbt sobre PostgreSQL e modelos de regressão e previsão.",
+      summary: "Pipeline ponta a ponta sobre dados públicos de e-commerce: ingestão orquestrada com Airflow, modelo dimensional em dbt sobre PostgreSQL, testes de qualidade e documentação de linhagem.",
       results: [],
-      stack: ["Python", "Airflow", "dbt", "PostgreSQL", "scikit-learn"],
+      stack: ["Airflow", "dbt", "PostgreSQL", "Docker", "Python"],
+      links: []
+    },
+    {
+      title: "Consultas em linguagem natural sobre data warehouse",
+      status: "",
+      year: "",
+      visible: false,
+      summary: "Assistente que converte perguntas em português em SQL sobre o modelo dimensional, com travas de segurança e avaliação de acurácia em um conjunto de perguntas com resposta conhecida.",
+      results: [],
+      stack: ["Python", "LLM API", "PostgreSQL", "dbt"],
       links: []
     }
   ],

@@ -41,6 +41,20 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(D.meta?.updatedAt || '')) warnings.push('meta.up
   if (p.metric && (!p.metric.value || !p.metric.label)) errors.push(`projects[${i}].metric precisa de value e label`);
   if (p.featured && !p.metric && !p.confidential) warnings.push(`projects[${i}] está em destaque mas não tem metric (número principal) — ou marque confidential: true`);
 });
+if (D.personalProjects && !Array.isArray(D.personalProjects)) errors.push('personalProjects deve ser uma lista');
+(D.personalProjects || []).forEach((p, i) => {
+  const w = `personalProjects[${i}]`;
+  req(p, ['title', 'summary'], w);
+  ['results', 'stack', 'links'].forEach(k => { if (p[k] && !Array.isArray(p[k])) errors.push(`${w}.${k} deve ser lista`); });
+  (p.links || []).forEach((l, j) => req(l, ['label', 'url'], `${w}.links[${j}]`));
+  if (p.metric && (!p.metric.value || !p.metric.label)) errors.push(`${w}.metric precisa de value e label`);
+  if (p.visible !== false) {
+    // Projeto publicado precisa ser verificável: código público e resultado medido
+    if (!(p.links || []).length) warnings.push(`${w} está visível mas não tem link (ex.: repositório no GitHub)`);
+    if (!(p.results || []).length) warnings.push(`${w} está visível mas não tem resultados`);
+    if (!p.metric) warnings.push(`${w} está visível mas não tem metric (número principal)`);
+  }
+});
 (D.experience || []).forEach((x, i) => req(x, ['role', 'company', 'period'], `experience[${i}]`));
 (D.education || []).forEach((x, i) => req(x, ['course', 'institution'], `education[${i}]`));
 (D.skills || []).forEach((g, i) => {
