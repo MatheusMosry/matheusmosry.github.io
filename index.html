@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analista de Dados</title>
+  <meta name="description" content="Analista de Dados — banco de dados, automação de processos com IA e previsão de receita.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Analista de Dados">
+  <meta property="og:description" content="Banco de dados, automação de processos com IA e previsão de receita.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" data-bind="name"></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#competencias">Competências</a>
+        <a href="#contato">Contato</a>
+        <a class="nav-cv" href="cv.html">Currículo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- APRESENTAÇÃO -->
+    <section id="topo" class="container intro">
+      <div class="intro-text">
+        <p class="kicker" data-bind="role"></p>
+        <h1 data-bind="name"></h1>
+        <p class="focus" data-list="focus"></p>
+        <p class="lead" data-bind="headline"></p>
+        <p class="intro-links" data-list="introLinks"></p>
+      </div>
+      <figure class="figure">
+        <canvas id="forecast-chart" width="520" height="300" role="img"
+          aria-label="Gráfico de linha: receita mensal realizada e projetada, com intervalo de confiança"></canvas>
+        <figcaption>
+          <span class="fig-legend">
+            <span><i class="lg lg-actual"></i>Realizado</span>
+            <span><i class="lg lg-forecast"></i>Projeção</span>
+            <span><i class="lg lg-band"></i>Intervalo de 80%</span>
+          </span>
+          <span data-bind="chartCaption"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="container indicators" aria-label="Indicadores">
+      <dl data-list="stats"></dl>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="container block">
+      <h2 class="block-label">Perfil</h2>
+      <div class="block-body">
+        <div class="prose" data-bind-html="about"></div>
+      </div>
+    </section>
+
+    <!-- ÁREAS -->
+    <section id="atuacao" class="container block">
+      <h2 class="block-label">Áreas de atuação</h2>
+      <div class="block-body areas" data-list="services"></div>
+    </section>
+
+    <!-- TRABALHOS -->
+    <section id="trabalhos" class="container block">
+      <h2 class="block-label">Trabalhos selecionados</h2>
+      <div class="block-body" data-list="projects"></div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experiencia" class="container block">
+      <h2 class="block-label">Experiência</h2>
+      <div class="block-body" data-list="experience"></div>
+    </section>
+
+    <section class="container block">
+      <h2 class="block-label">Formação</h2>
+      <div class="block-body" data-list="education"></div>
+    </section>
+
+    <!-- COMPETÊNCIAS -->
+    <section id="competencias" class="container block">
+      <h2 class="block-label">Competências</h2>
+      <div class="block-body">
+        <dl class="def-list" data-list="skills"></dl>
+      </div>
+    </section>
+
+    <section class="container block" data-section="certifications">
+      <h2 class="block-label">Cursos e certificados</h2>
+      <div class="block-body">
+        <dl class="def-list certs" data-list="certifications"></dl>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="container block">
+      <h2 class="block-label">Contato</h2>
+      <div class="block-body">
+        <p class="contact-text" data-bind="contactText"></p>
+        <dl class="def-list" data-list="contacts"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <span data-bind="name"></span></span>
+      <span>Atualizado em <span data-bind="updatedAt"></span></span>
+    </div>
+  </footer>
+
+  <!-- Todo o conteúdo do site fica em data/content.js -->
+  <script src="data/content.js"></script>
+  <script src="assets/js/forecast-demo.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

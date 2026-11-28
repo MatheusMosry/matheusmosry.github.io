@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-analista-dados",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio e currículo online — Analista de Dados",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}
