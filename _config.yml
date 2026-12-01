@@ -1,0 +1,14 @@
+# Usado apenas se o GitHub Pages estiver no modo "Deploy from a branch".
+# O deploy oficial é o workflow .github/workflows/deploy.yml (Settings → Pages → Source: GitHub Actions).
+# Esta lista garante que arquivos internos não sejam publicados em nenhum dos dois modos.
+exclude:
+  - README.md
+  - MANUAL.md
+  - CLAUDE.md
+  - docs/
+  - scripts/
+  - package.json
+  - .claude/
+  - .github/
+  - .gitattributes
+  - .gitignore
