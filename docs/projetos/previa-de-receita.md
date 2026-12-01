@@ -179,7 +179,7 @@ Quando terminar, o projeto entra em `personalProjects` assim (com os **seus** n�
     "14 meses avaliados em backtesting com janela expansiva, sem vazamento de dados"
   ],
   metric: { value: "x%", label: "de erro da prévia no dia 10" },
-  links: [{ label: "Código (GitHub)", url: "https://github.com/usuario/previa-receita" }]
+  links: [{ label: "Código (GitHub)", url: "https://github.com/MatheusMosry/previa-receita" }]
 }
 ```
 

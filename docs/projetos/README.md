@@ -43,7 +43,7 @@ Um projeto só entra no site quando tiver:
 No Claude Code, nesta pasta:
 
 ```
-/atualizar concluí o projeto de prévia de receita: repositório https://github.com/usuario/previa-receita, WAPE de x% no dia 10, cobertura do intervalo de 80% foi y%
+/atualizar concluí o projeto de prévia de receita: repositório https://github.com/MatheusMosry/previa-receita, WAPE de x% no dia 10, cobertura do intervalo de 80% foi y%
 ```
 
 O agente preenche `personalProjects` em `data/content.js` e muda `visible` para `true`. A seção **Projetos**

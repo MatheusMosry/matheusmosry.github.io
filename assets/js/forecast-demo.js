@@ -46,8 +46,8 @@
 
     var dpr = window.devicePixelRatio || 1;
     var cssW = canvas.clientWidth || 520, cssH = Math.round(cssW * 0.58);
-    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
-    canvas.style.height = cssH + 'px';
+    // A altura em CSS segue a proporção dos atributos (height: auto), então o desenho nunca fica distorcido
+    canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
@@ -120,8 +120,19 @@
   }
 
   window.drawForecast = draw;
-  var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { draw(); }, 150); });
+  // Redesenha quando a LARGURA do gráfico muda — inclusive quando as fontes da web
+  // terminam de carregar e o layout se reacomoda, não só quando a janela é redimensionada.
+  var t, lastW = 0;
+  function schedule() { clearTimeout(t); t = setTimeout(function () { draw(); }, 100); }
+  var cv = document.getElementById('forecast-chart');
+  if (cv && 'ResizeObserver' in window) {
+    new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w && w !== lastW) { lastW = w; schedule(); }
+    }).observe(cv);
+  } else {
+    window.addEventListener('resize', schedule);
+  }
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     if (mq.addEventListener) mq.addEventListener('change', function () { draw(); });

@@ -104,7 +104,7 @@ dl, dd { margin: 0; }
 .intro-links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: .95rem; margin-top: 24px; }
 
 .figure { margin: 0; border-top: 1px solid var(--rule-strong); padding-top: 14px; }
-#forecast-chart { width: 100%; height: auto; display: block; }
+#forecast-chart { width: 100%; height: auto; aspect-ratio: 100 / 58; display: block; }
 .figure figcaption { font-size: .8rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 .fig-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 6px; color: var(--text-2); }
 .lg { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--chart-actual); }

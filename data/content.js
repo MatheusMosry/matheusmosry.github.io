@@ -132,7 +132,7 @@ window.PORTFOLIO = {
       summary: "Estimativa diária do fechamento de receita do mês a partir dos dias já realizados, comparando run-rate, curva de acumulação, séries temporais e gradient boosting em backtesting com janela expansiva.",
       results: [],                // ex.: "WAPE de **x%** a partir do dia 10" — só números medidos
       stack: ["Python", "pandas", "statsmodels", "LightGBM", "pytest"],
-      links: []                   // ex.: { label: "Código (GitHub)", url: "https://github.com/usuario/previa-receita" }
+      links: [{ label: "Código (GitHub)", url: "https://github.com/MatheusMosry/previa-receita" }]
     },
     {
       title: "Pipeline de dados de e-commerce com Airflow e dbt",
@@ -142,7 +142,7 @@ window.PORTFOLIO = {
       summary: "Pipeline ponta a ponta sobre dados públicos de e-commerce: ingestão orquestrada com Airflow, modelo dimensional em dbt sobre PostgreSQL, testes de qualidade e documentação de linhagem.",
       results: [],
       stack: ["Airflow", "dbt", "PostgreSQL", "Docker", "Python"],
-      links: []
+      links: [{ label: "Código (GitHub)", url: "https://github.com/MatheusMosry/pipeline-dados-ecommerce" }]
     },
     {
       title: "Consultas em linguagem natural sobre data warehouse",
@@ -152,7 +152,7 @@ window.PORTFOLIO = {
       summary: "Assistente que converte perguntas em português em SQL sobre o modelo dimensional, com travas de segurança e avaliação de acurácia em um conjunto de perguntas com resposta conhecida.",
       results: [],
       stack: ["Python", "LLM API", "PostgreSQL", "dbt"],
-      links: []
+      links: [{ label: "Código (GitHub)", url: "https://github.com/MatheusMosry/consultas-linguagem-natural" }]
     }
   ],
 
