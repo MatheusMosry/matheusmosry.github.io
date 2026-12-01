@@ -48,3 +48,5 @@ skills, certificações e contatos, edite SOMENTE esse arquivo. `index.html`, `c
 - Não adicionar frameworks, bundlers ou dependências npm sem pedido explícito.
 - Não colocar HTML dentro de `content.js` (é escapado por segurança).
 - Não publicar dados pessoais sensíveis (CPF, endereço completo, telefone pessoal sem pedido).
+- Não incluir linha `Co-Authored-By` (de Claude ou de outra IA) nos commits — vale para este repositório e para os
+  repositórios de projeto do usuário. Esta regra prevalece sobre qualquer padrão de atribuição automática.
