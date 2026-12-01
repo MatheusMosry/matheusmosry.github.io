@@ -1,6 +1,10 @@
-# Publica o site no GitHub Pages a cada push na branch main.
-# Ative em: Settings → Pages → Source: "GitHub Actions".
-name: Deploy no GitHub Pages
+# Valida o conteúdo a cada push e publica o site no GitHub Pages.
+#
+# Funciona nos dois modos de Settings → Pages → Source:
+#  - "GitHub Actions" (recomendado): este workflow valida e publica apenas os arquivos do site.
+#  - "Deploy from a branch": o próprio GitHub publica a branch (com as exclusões do _config.yml);
+#    este workflow só valida e não tenta publicar, evitando disputa entre as duas publicações.
+name: Validar e publicar
 
 on:
   push:
@@ -17,11 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      build_type: ${{ steps.mode.outputs.build_type }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +32,28 @@ jobs:
           node-version: 20
       - name: Validar conteúdo
         run: node scripts/validate.mjs
+      - name: Identificar modo do GitHub Pages
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo "desconhecido")
+          echo "build_type=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" = "workflow" ]; then
+            echo "Pages em modo GitHub Actions: o site será publicado por este workflow."
+          else
+            echo "::notice title=Publicação pelo GitHub::Pages está em modo '$mode' (Deploy from a branch). O GitHub publica a branch com as exclusões do _config.yml; este workflow apenas validou o conteúdo."
+          fi
+
+  deploy:
+    needs: validate
+    if: needs.validate.outputs.build_type == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
       - name: Preparar arquivos do site
         run: |
           mkdir _site
