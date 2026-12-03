@@ -99,32 +99,56 @@ O tema escuro é aplicado automaticamente quando o sistema do visitante está em
 Abra esta pasta no Claude Code e use os comandos abaixo. Eles já conhecem a estrutura do projeto
 (via `CLAUDE.md`) e sempre validam o resultado.
 
-### Comandos (slash commands)
+**Agente ou comando?** Um **comando** (`/nome`) roda dentro da conversa e pode conversar com você em várias
+rodadas. Um **agente** recebe uma tarefa, trabalha sozinho e devolve o resultado; os comandos usam os agentes por baixo,
+mas você também pode chamá-los direto em texto: *"peça ao recrutador para avaliar meu perfil"*.
+
+### Comandos do site
 
 | Comando | O que faz | Exemplo |
 |---|---|---|
-| `/novo-projeto` | Cria um projeto a partir de uma descrição livre | `/novo-projeto automatizei a conciliação bancária com um agente de IA em Python que lê PDFs; economizou 30h/mês` |
-| `/atualizar` | Qualquer mudança rápida em linguagem natural | `/atualizar fui promovido a Analista Pleno em out/2026` |
-| `/importar-curriculo` | Preenche tudo a partir do seu currículo | `/importar-curriculo curriculo.pdf` |
+| `/atualizar` | Qualquer mudança em linguagem natural; no fim, pergunta se pode publicar | `/atualizar fui promovido a Analista Pleno em mar/2027` |
+| `/novo-projeto` | Cria um trabalho (TIM) ou projeto independente a partir de uma descrição livre | `/novo-projeto automatizei a conciliação X com Python; de 3 h para 15 min por dia` |
+| `/importar-curriculo` | Preenche tudo a partir de um currículo ou PDF do LinkedIn | `/importar-curriculo Profile.pdf` |
 | `/revisar-site` | Revisão completa antes de publicar | `/revisar-site` |
-| `/publicar` | Valida, faz commit e push (deploy) | `/publicar Adiciona projeto de forecast` |
+| `/publicar` | Valida, faz commit e push, e confere se o site atualizou | `/publicar Adiciona projeto de forecast` |
 
-### Agentes (usados pelos comandos, ou chamados diretamente)
+### Comandos de carreira
+
+| Comando | O que faz | Exemplo |
+|---|---|---|
+| `/vaga` | Analisa uma vaga: aderência (%), lacunas, **currículo adaptado** e **carta de apresentação** — só com fatos reais | `/vaga https://...` ou `/vaga <texto da vaga colado>` |
+| `/entrevista` | Simulação de entrevista: uma pergunta por vez, feedback em cada resposta e balanço final | `/entrevista técnica` · `/entrevista comportamental 4` · `/entrevista candidaturas/2026-12-10-empresa-cargo` |
+
+O material de candidaturas fica em `candidaturas/`, uma pasta **privada**: ela está no `.gitignore` e nunca vai
+para o GitHub. Para gerar o PDF de um currículo adaptado, abra `candidaturas/<pasta>/curriculo.html` no navegador →
+**Baixar PDF / Imprimir**.
+
+### Agentes
 
 | Agente | Especialidade |
 |---|---|
 | `portfolio-editor` | Edita o `content.js` com segurança, sem inventar dados |
-| `case-study-writer` | Transforma anotações, queries SQL ou notebooks em um projeto bem escrito (e remove dados confidenciais) |
-| `site-reviewer` | Revisor crítico: pendências, português, links, consistência (só leitura) |
+| `case-study-writer` | Transforma anotações, queries SQL ou notebooks em um trabalho bem escrito (e remove dados confidenciais) |
+| `site-reviewer` | Revisor crítico do site: pendências, português, links, consistência (só leitura) |
+| `redator` | Escreve e reescreve textos com a **sua voz** — resumo, "Sobre" do LinkedIn, posts, mensagens, cartas — sem vícios de texto de IA. Segue o guia em [docs/voz.md](docs/voz.md) |
+| `recrutador` | Especialista em RH e seleção na área de dados: avalia seu perfil (ou a aderência a uma vaga) com notas, riscos e as 5 ações de maior impacto (só leitura) |
 
-Você também pode simplesmente pedir em texto: *"use o case-study-writer neste notebook: analises/forecast.ipynb"*.
+**Dica para o `redator`:** cole em [docs/voz.md](docs/voz.md), na seção "Amostras", alguns textos escritos por
+você (sem dados sigilosos). Quanto mais amostras, mais os textos soam como você.
 
-### Dica de rotina (2 minutos por mês)
-Ao fim de cada mês, rode:
+### Check-in mensal automático
+No **dia 1 de cada mês, às 9h**, uma tarefa agendada abre uma sessão do Claude que revisa o site, verifica o
+andamento do `previa-receita` e faz perguntas objetivas sobre o seu mês. Você responde ali mesmo; ele aplica com
+`/atualizar` e só publica depois da sua confirmação.
+
+- A tarefa roda com o app do Claude aberto; se estiver fechado no horário, roda na próxima abertura.
+- Para mudar horário, pausar ou excluir: barra lateral do app → **Scheduled** → "Check-in mensal do portfólio".
+
+Se preferir fazer à mão, a qualquer momento:
 ```
-/atualizar este mês eu: <o que entregou, com números>
+/atualizar este mês eu: <o que entregou, com números que possam ser divulgados>
 ```
-O agente decide se vira projeto novo, conquista na experiência ou atualização dos números do topo.
 
 ---
 

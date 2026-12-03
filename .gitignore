@@ -3,3 +3,6 @@ node_modules/
 Thumbs.db
 .claude/settings.local.json
 *.log
+
+# Candidaturas (vagas, currículos adaptados, cartas, simulações) — privadas, nunca versionar
+candidaturas/

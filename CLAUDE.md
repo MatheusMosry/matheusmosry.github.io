@@ -14,9 +14,13 @@ skills, certificações e contatos, edite SOMENTE esse arquivo. `index.html`, `c
 - `index.html` — portfólio; `cv.html` — currículo imprimível (gera PDF via Ctrl+P)
 - `assets/css/style.css` — visual (cores em variáveis `--accent` etc.; tema escuro segue o sistema)
 - `assets/js/main.js` — renderização; `assets/js/forecast-demo.js` — figura de previsão do topo
-- `scripts/validate.mjs` — validação do conteúdo; `scripts/serve.mjs` — servidor local
+- `scripts/validate.mjs` — validação do conteúdo; `scripts/serve.mjs` — servidor local;
+  `scripts/curriculo-vaga.mjs` — gera currículo adaptado em `candidaturas/<pasta>/` (usado pelo `/vaga`)
 - `.claude/agents/` e `.claude/skills/` — agentes e comandos de atualização rápida
 - `docs/projetos/` — roteiros dos projetos independentes (não são publicados no site)
+- `docs/voz.md` — guia de voz do usuário, usado pelo agente `redator` em qualquer texto escrito em nome dele
+- `candidaturas/` — **privada, no `.gitignore`**: vagas, currículos adaptados, cartas e registros de `/entrevista`.
+  Nunca versionar nem publicar.
 
 ## Convenções de conteúdo
 - Idioma: português do Brasil, registro formal e sóbrio. Evite clichês ("apaixonado por dados",
